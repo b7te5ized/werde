@@ -678,3 +678,22 @@ html, body, * { hyphens: manual; -webkit-hyphens: manual; }
 .day-pick { gap: 6px; margin: 0 0 12px; }
 .day-pick .chip { padding: 5px 12px; font-size: 14px; font-weight: 600; }
 .day-pick-sum { margin: -4px 0 10px; font-size: 14px; }
+
+/* Your own reminders (Einstellungen › Benachrichtigungen) */
+.own-reminders { margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed var(--line); }
+.own-reminders h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+.reminder-list { list-style: none; margin: 4px 0 12px; padding: 0; display: flex; flex-direction: column; }
+.reminder-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.reminder-list li + li { border-top: 1.5px dashed var(--line); }
+.reminder-open { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.reminder-text { font-weight: 700; overflow-wrap: anywhere; }
+.reminder-list .toggle { margin: 0; flex: none; }
+.reminder-hint { margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.reminder-input { resize: none; font-weight: 400; }
+.time-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.time-list li { display: flex; align-items: center; gap: 8px; }
+.time-list input[type=time] { flex: 1; }
+.time-list .chip-x:disabled { opacity: .3; }
+.setting-row select { font-weight: 400; }
+.reminder-delete { margin-top: 18px; }

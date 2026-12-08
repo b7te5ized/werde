@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Data, Goal, Log, Settings, Theme } from './types';
+import type { CustomReminder, Data, Goal, Log, Settings, Theme } from './types';
 import { dayKey, goalProgress, periodStart } from './progress';
 import { MILESTONES, rhythm, UNIT_WORD } from './consistency';
 import { connectCloud, type Cloud } from './cloud';
@@ -104,6 +104,10 @@ interface Store {
   removeNote: (id: string) => void;
   setDayNote: (goalId: string, day: string, text: string) => void;
   setTexts: (t: Data['texts']) => void;
+  saveReminder: (r: CustomReminder) => void;
+  deleteReminder: (id: string) => void;
+  /** marks reminders as shown, without an undo step */
+  markReminders: (ids: string[], at: number) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -302,6 +306,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...d, dayNotes: all };
     }),
     setTexts: (t) => setData((d) => { const n = { ...d }; if (t) n.texts = t; else delete n.texts; return n; }),
+    saveReminder: (r) => setData((d) => {
+      const list = d.reminders ?? [];
+      return { ...d, reminders: list.some((x) => x.id === r.id) ? list.map((x) => (x.id === r.id ? r : x)) : [...list, r] };
+    }),
+    deleteReminder: (id) => change((d) => ({ ...d, reminders: (d.reminders ?? []).filter((r) => r.id !== id) }), tr('Erinnerung entfernt', 'Reminder removed')),
+    markReminders: (ids, at) => setData((d) => ({ ...d, reminders: (d.reminders ?? []).map((r) => (ids.includes(r.id) ? { ...r, lastAt: at } : r)) })),
     removeNote: (id) => change((d) => ({ ...d, notes: d.notes.filter((n) => n.id !== id) }), tr('Notiz entfernt', 'Note removed')),
     replaceAll: (nd) => change(() => ({ ...empty(), ...nd, settings: { ...DEFAULT_SETTINGS, ...nd.settings, lastBackupAt: Date.now(), welcomed: true }, restDays: nd.restDays ?? [], freezes: nd.freezes ?? {}, notes: nd.notes ?? [], celebrated: nd.celebrated ?? {} }), tr('Backup geladen', 'Backup loaded')),
   };
