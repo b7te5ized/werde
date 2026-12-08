@@ -3,6 +3,7 @@ import { RestoreButton } from './RestoreButton';
 import { PronounPicker } from './Welcome';
 import { Notes } from './Notes';
 import { TextsEditor } from './TextsEditor';
+import { CustomReminders } from './CustomReminders';
 import { BODY_FONTS, DARK_WORLDS, HEAD_FONTS, LIGHT_WORLDS, loadFonts, type ColorWorld, type FontChoice } from '../look';
 import { Segmented } from './Sheet';
 import { enableNotifications } from '../useReminders';
@@ -139,6 +140,7 @@ export function SettingsView({ onEditTheme }: { onEditTheme: (t: Theme) => void 
             <input type="time" value={s.quietEnd} onChange={(e) => saveSettings({ quietEnd: e.target.value })} aria-label={tr('Ruhezeit endet', 'Quiet time ends')} />
           </span>
         </div>
+        <CustomReminders />
       </section>
 
       <section className="card settings">

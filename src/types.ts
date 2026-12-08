@@ -92,6 +92,28 @@ export interface Data {
   dayNotes?: Record<string, Record<string, string>>;
   /** the person's own greetings and quotes (optional; built-in lines when missing) */
   texts?: import('./greetings').CustomTexts;
+  /** the person's own reminders with self-written text (optional; none when missing) */
+  reminders?: CustomReminder[];
+}
+
+/**
+ * A self-written reminder.
+ * - times: at each listed time
+ * - every: every `everyMin` minutes between `from` and `to`, at most `perDay` times
+ * - spread: `perDay` times a day, evenly spread from `from` to `to`
+ */
+export interface CustomReminder {
+  id: string;
+  text: string;
+  on: boolean;
+  mode: 'times' | 'every' | 'spread';
+  times: string[]; // "09:00"
+  from: string; // "09:00"
+  to: string; // "21:00"
+  everyMin: number;
+  perDay: number;
+  /** last time it was shown */
+  lastAt: number;
 }
 
 export interface Note { id: string; text: string; at: number }

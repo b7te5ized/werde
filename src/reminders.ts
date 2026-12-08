@@ -36,9 +36,9 @@ export const nudges = () => [
   tr('Keine Eile. Nur ein kurzes Hallo.', 'No rush. Just a quick hello.'),
 ];
 
-export async function showNudge(text: string): Promise<boolean> {
+export async function showNudge(text: string, tag = 'werde-nudge'): Promise<boolean> {
   if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-  const opts = { body: text, icon: './icon.svg', badge: './icon.svg', tag: 'werde-nudge', silent: true };
+  const opts = { body: text, icon: './icon.svg', badge: './icon.svg', tag, silent: true };
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
     if (reg) await reg.showNotification('werde', opts);
